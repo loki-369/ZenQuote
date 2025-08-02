@@ -1,0 +1,331 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenQuote - Random Quote Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                        'serif': ['Playfair Display', 'serif']
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.6s ease-in-out',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                        'bounce-gentle': 'bounceGentle 2s ease-in-out infinite',
+                        'pulse-soft': 'pulseSoft 2s ease-in-out infinite',
+                        'float': 'float 3s ease-in-out infinite'
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        bounceGentle: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-5px)' }
+                        },
+                        pulseSoft: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0.7' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-8px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="font-inter bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 min-h-screen transition-all duration-300">
+    
+    <!-- @COMPONENT: AppHeader -->
+    <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-white/70 dark:bg-slate-900/70 border-b border-slate-200/50 dark:border-slate-700/50">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 bg-gradient-to-r from-indigo-500 to-violet-500 rounded-lg flex items-center justify-center">
+                    <i class="fas fa-quote-left text-white text-sm"></i>
+                </div>
+                <h1 class="text-xl font-bold text-slate-800 dark:text-white">ZenQuote</h1>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <!-- Auto-refresh toggle -->
+                <div class="flex items-center space-x-2" data-implementation="Toggle auto-refresh with React state">
+                    <span class="text-sm text-slate-600 dark:text-slate-400">Auto</span>
+                    <button class="relative inline-flex h-6 w-11 items-center rounded-full bg-slate-200 dark:bg-slate-700 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2" data-state="false">
+                        <span class="inline-block h-4 w-4 transform rounded-full bg-white transition-transform translate-x-1" data-bind="autoRefresh"></span>
+                    </button>
+                </div>
+                
+                <!-- Dark mode toggle -->
+                <button class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" data-event="click:toggleDarkMode">
+                    <i class="fas fa-moon dark:hidden"></i>
+                    <i class="fas fa-sun hidden dark:inline"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: AppHeader -->
+
+    <main class="pt-20 pb-8 px-4">
+        <div class="max-w-4xl mx-auto">
+            
+            <!-- @COMPONENT: QuoteCard -->
+            <div class="relative mb-8">
+                <!-- Serene zen garden background for inspiration -->
+                <div class="absolute inset-0 rounded-3xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&h=800" alt="Zen garden with stones and raked sand" class="w-full h-full object-cover opacity-10" data-mock-image="true" />
+                </div>
+                
+                <div class="relative backdrop-blur-sm bg-white/80 dark:bg-slate-900/80 rounded-3xl shadow-2xl border border-white/20 dark:border-slate-700/20 p-8 md:p-12">
+                    
+                    <!-- Mood emoji -->
+                    <div class="text-center mb-6">
+                        <span class="text-4xl animate-bounce-gentle" data-bind="currentMoodEmoji">🌸</span>
+                    </div>
+                    
+                    <!-- Quote content -->
+                    <div class="text-center space-y-6 animate-fade-in" data-bind="currentQuote">
+                        <blockquote class="text-2xl md:text-3xl lg:text-4xl font-serif italic text-slate-700 dark:text-slate-200 leading-relaxed" data-mock="true">
+                            "The only way to do great work is to love what you do."
+                        </blockquote>
+                        <cite class="text-lg text-slate-500 dark:text-slate-400 font-medium" data-mock="true">
+                            — Steve Jobs
+                        </cite>
+                    </div>
+                    
+                    <!-- Loading skeleton (hidden by default) -->
+                    <div class="text-center space-y-6 hidden" data-state="loading">
+                        <div class="animate-pulse">
+                            <div class="h-8 bg-slate-200 dark:bg-slate-700 rounded-lg mb-4"></div>
+                            <div class="h-8 bg-slate-200 dark:bg-slate-700 rounded-lg mb-4"></div>
+                            <div class="h-6 bg-slate-200 dark:bg-slate-700 rounded-lg w-1/2 mx-auto"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Action buttons -->
+                    <div class="flex flex-wrap justify-center gap-4 mt-8">
+                        <button class="group relative overflow-hidden bg-gradient-to-r from-indigo-500 to-violet-500 text-white px-6 py-3 rounded-xl font-medium shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200" data-event="click:fetchNewQuote">
+                            <span class="relative z-10 flex items-center space-x-2">
+                                <i class="fas fa-refresh"></i>
+                                <span>New Quote</span>
+                            </span>
+                            <div class="absolute inset-0 bg-gradient-to-r from-violet-500 to-indigo-500 opacity-0 group-hover:opacity-100 transition-opacity duration-200"></div>
+                        </button>
+                        
+                        <button class="bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-6 py-3 rounded-xl font-medium shadow-lg hover:shadow-xl border border-slate-200 dark:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-700 transform hover:scale-105 transition-all duration-200" data-event="click:copyToClipboard">
+                            <i class="fas fa-copy mr-2"></i>
+                            Copy
+                        </button>
+                        
+                        <button class="bg-cyan-500 text-white px-6 py-3 rounded-xl font-medium shadow-lg hover:shadow-xl hover:bg-cyan-600 transform hover:scale-105 transition-all duration-200" data-event="click:shareOnTwitter">
+                            <i class="fab fa-twitter mr-2"></i>
+                            Share
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: QuoteCard -->
+            
+            <!-- @COMPONENT: SubmissionForm -->
+            <div class="bg-white/60 dark:bg-slate-900/60 backdrop-blur-sm rounded-3xl shadow-xl border border-white/20 dark:border-slate-700/20 p-8">
+                <div class="text-center mb-6">
+                    <h2 class="text-2xl font-bold text-slate-800 dark:text-white mb-2">Share Your Wisdom</h2>
+                    <p class="text-slate-600 dark:text-slate-400">Submit your favorite quote to inspire others</p>
+                </div>
+                
+                <form class="space-y-6" data-event="submit:handleQuoteSubmission">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">Quote Text</label>
+                            <textarea rows="4" placeholder="Enter an inspiring quote..." class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-600 bg-white/50 dark:bg-slate-800/50 backdrop-blur-sm focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200 resize-none" data-bind="quoteText" data-mock="true"></textarea>
+                        </div>
+                        
+                        <div class="space-y-6">
+                            <div class="space-y-2">
+                                <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">Author</label>
+                                <input type="text" placeholder="Quote author" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-600 bg-white/50 dark:bg-slate-800/50 backdrop-blur-sm focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200" data-bind="authorName" data-mock="true" />
+                            </div>
+                            
+                            <div class="space-y-2">
+                                <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">Category</label>
+                                <select class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-600 bg-white/50 dark:bg-slate-800/50 backdrop-blur-sm focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200" data-bind="category">
+                                    <option value="motivation">Motivation</option>
+                                    <option value="wisdom">Wisdom</option>
+                                    <option value="life">Life</option>
+                                    <option value="success">Success</option>
+                                    <option value="happiness">Happiness</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-center">
+                        <button type="submit" class="bg-gradient-to-r from-emerald-500 to-teal-500 text-white px-8 py-3 rounded-xl font-medium shadow-lg hover:shadow-xl hover:from-emerald-600 hover:to-teal-600 transform hover:scale-105 transition-all duration-200 flex items-center space-x-2">
+                            <i class="fas fa-paper-plane"></i>
+                            <span>Submit Quote</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <!-- @END_COMPONENT: SubmissionForm -->
+            
+            <!-- @COMPONENT: QuoteGallery -->
+            <div class="mt-12">
+                <h3 class="text-2xl font-bold text-center text-slate-800 dark:text-white mb-8">Recent Quotes</h3>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- @MAP: recentQuotes.map(quote => ( -->
+                    <div class="bg-white/40 dark:bg-slate-900/40 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-white/20 dark:border-slate-700/20 hover:shadow-xl transform hover:scale-105 transition-all duration-200 animate-slide-up" data-mock="true">
+                        <!-- Peaceful nature scene for inspiration -->
+                        <div class="mb-4 rounded-lg overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=200" alt="Peaceful mountain lake reflection" class="w-full h-32 object-cover opacity-60" data-mock-image="true" />
+                        </div>
+                        <blockquote class="text-slate-700 dark:text-slate-200 italic mb-3 font-serif" data-bind="quote.text">"Success is not final, failure is not fatal: it is the courage to continue that counts."</blockquote>
+                        <cite class="text-sm text-slate-500 dark:text-slate-400" data-bind="quote.author">— Winston Churchill</cite>
+                        <div class="flex items-center justify-between mt-4">
+                            <span class="text-xs bg-indigo-100 dark:bg-indigo-900 text-indigo-600 dark:text-indigo-300 px-2 py-1 rounded-full" data-bind="quote.category">Motivation</span>
+                            <button class="text-slate-400 hover:text-indigo-500 transition-colors" data-event="click:likeQuote">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white/40 dark:bg-slate-900/40 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-white/20 dark:border-slate-700/20 hover:shadow-xl transform hover:scale-105 transition-all duration-200 animate-slide-up" data-mock="true" style="animation-delay: 0.1s">
+                        <!-- Minimalist zen workspace -->
+                        <div class="mb-4 rounded-lg overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1544717297-fa95b6ee9643?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=200" alt="Minimalist workspace with plants" class="w-full h-32 object-cover opacity-60" data-mock-image="true" />
+                        </div>
+                        <blockquote class="text-slate-700 dark:text-slate-200 italic mb-3 font-serif" data-bind="quote.text">"The best time to plant a tree was 20 years ago. The second best time is now."</blockquote>
+                        <cite class="text-sm text-slate-500 dark:text-slate-400" data-bind="quote.author">— Chinese Proverb</cite>
+                        <div class="flex items-center justify-between mt-4">
+                            <span class="text-xs bg-emerald-100 dark:bg-emerald-900 text-emerald-600 dark:text-emerald-300 px-2 py-1 rounded-full" data-bind="quote.category">Wisdom</span>
+                            <button class="text-slate-400 hover:text-indigo-500 transition-colors" data-event="click:likeQuote">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white/40 dark:bg-slate-900/40 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-white/20 dark:border-slate-700/20 hover:shadow-xl transform hover:scale-105 transition-all duration-200 animate-slide-up" data-mock="true" style="animation-delay: 0.2s">
+                        <!-- Sunrise/sunset for hope and inspiration -->
+                        <div class="mb-4 rounded-lg overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1495616811223-4d98c6e9c869?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=200" alt="Golden sunset over ocean horizon" class="w-full h-32 object-cover opacity-60" data-mock-image="true" />
+                        </div>
+                        <blockquote class="text-slate-700 dark:text-slate-200 italic mb-3 font-serif" data-bind="quote.text">"In the middle of difficulty lies opportunity."</blockquote>
+                        <cite class="text-sm text-slate-500 dark:text-slate-400" data-bind="quote.author">— Albert Einstein</cite>
+                        <div class="flex items-center justify-between mt-4">
+                            <span class="text-xs bg-violet-100 dark:bg-violet-900 text-violet-600 dark:text-violet-300 px-2 py-1 rounded-full" data-bind="quote.category">Life</span>
+                            <button class="text-slate-400 hover:text-indigo-500 transition-colors" data-event="click:likeQuote">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+            </div>
+            <!-- @END_COMPONENT: QuoteGallery -->
+        </div>
+    </main>
+    
+    <!-- @COMPONENT: FloatingActionButton -->
+    <button class="fixed bottom-6 right-6 w-14 h-14 bg-gradient-to-r from-indigo-500 to-violet-500 text-white rounded-full shadow-2xl hover:shadow-3xl transform hover:scale-110 transition-all duration-200 animate-float z-50" data-event="click:scrollToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    <!-- @END_COMPONENT: FloatingActionButton -->
+    
+    <!-- @COMPONENT: NotificationToast -->
+    <div class="fixed top-20 right-4 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 rounded-xl shadow-2xl p-4 transform translate-x-full transition-transform duration-300 z-50" data-state="notification">
+        <div class="flex items-center space-x-3">
+            <div class="w-8 h-8 bg-emerald-500 rounded-full flex items-center justify-center">
+                <i class="fas fa-check text-white text-sm"></i>
+            </div>
+            <div>
+                <p class="font-medium text-slate-800 dark:text-white" data-bind="notification.title">Quote copied!</p>
+                <p class="text-sm text-slate-600 dark:text-slate-400" data-bind="notification.message">Ready to share your inspiration</p>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: NotificationToast -->
+
+    <script>
+        (function() {
+            // TODO: Implement React state management, API integration, and animations
+            // TODO: Connect to Django REST API for quote fetching and submission
+            // TODO: Implement Framer Motion animations for quote transitions
+            // TODO: Add clipboard API integration
+            // TODO: Implement Twitter share functionality
+            // TODO: Add auto-refresh toggle functionality
+            // TODO: Implement dark mode persistence
+            // TODO: Add error handling and loading states
+            
+            // Mock interaction for demonstration
+            let currentQuoteIndex = 0;
+            const mockQuotes = [
+                { text: "The only way to do great work is to love what you do.", author: "Steve Jobs", emoji: "🌸" },
+                { text: "Innovation distinguishes between a leader and a follower.", author: "Steve Jobs", emoji: "💡" },
+                { text: "Life is what happens to you while you're busy making other plans.", author: "John Lennon", emoji: "🌿" },
+                { text: "The future belongs to those who believe in the beauty of their dreams.", author: "Eleanor Roosevelt", emoji: "✨" }
+            ];
+            
+            // Simple quote rotation for demo
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('[data-event*="fetchNewQuote"]')) {
+                    currentQuoteIndex = (currentQuoteIndex + 1) % mockQuotes.length;
+                    const quote = mockQuotes[currentQuoteIndex];
+                    
+                    // Simple animation simulation
+                    const quoteCard = document.querySelector('[data-bind="currentQuote"]');
+                    const emojiEl = document.querySelector('[data-bind="currentMoodEmoji"]');
+                    
+                    if (quoteCard && emojiEl) {
+                        quoteCard.style.opacity = '0';
+                        setTimeout(() => {
+                            quoteCard.querySelector('blockquote').textContent = `"${quote.text}"`;
+                            quoteCard.querySelector('cite').textContent = `— ${quote.author}`;
+                            emojiEl.textContent = quote.emoji;
+                            quoteCard.style.opacity = '1';
+                        }, 200);
+                    }
+                }
+                
+                if (e.target.closest('[data-event*="copyToClipboard"]')) {
+                    // Mock clipboard functionality
+                    console.log('Quote copied to clipboard');
+                    showNotification('Quote copied!', 'Ready to share your inspiration');
+                }
+                
+                if (e.target.closest('[data-event*="shareOnTwitter"]')) {
+                    // Mock Twitter share
+                    console.log('Opening Twitter share dialog');
+                }
+            });
+            
+            function showNotification(title, message) {
+                const notification = document.querySelector('[data-state="notification"]');
+                if (notification) {
+                    notification.querySelector('[data-bind="notification.title"]').textContent = title;
+                    notification.querySelector('[data-bind="notification.message"]').textContent = message;
+                    notification.style.transform = 'translateX(0)';
+                    setTimeout(() => {
+                        notification.style.transform = 'translateX(100%)';
+                    }, 3000);
+                }
+            }
+        })();
+    </script>
+</body>
+</html>
