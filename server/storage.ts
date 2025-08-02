@@ -49,6 +49,7 @@ export class MemStorage implements IStorage {
     const id = randomUUID();
     const quote: Quote = {
       ...insertQuote,
+      submittedBy: insertQuote.submittedBy || null,
       id,
       createdAt: new Date(),
     };
